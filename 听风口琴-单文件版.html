@@ -2447,7 +2447,12 @@ window.Wind.olderEditions={};
   pick('oldies','怀旧金曲','flower','月亮代表我的心、甜蜜蜜、我只在乎你、一剪梅、吻别、恰似你的温柔、朋友、至少还有你、梦醒时分、一帘幽梦、外面的世界、恋曲1990、红豆、忘情水、千言万语、何日君再来、小城故事、但愿人长久、女人花、黄昏、一天到晚游泳的鱼、九百九十九朵玫瑰、你怎么舍得我难过、忘不了、驿动的心、我终于失去了你、独角戏、短发、胆小鬼、Careless Whisper、Bridge Over Troubled Water');
   pick('pop','耳熟能详的旋律','moon','Free Loop、夜空中最亮的星、水星记、十年、成全、岁月神偷、隐形的翅膀、勇气、修炼爱情、突然好想你、红色高跟鞋、宁夏、平凡之路、爱情转移、光年之外、青花瓷、后来、演员、我的歌声里、暖暖、刚好遇见你、小苹果、父亲、青花、背叛、笔记、残酷月光、有没有人告诉你、Beat It、Poker Face、Uptown Funk');
   pick('simple','华语流行 · 不按键','sun','',s=>s.lang==='华语'&&s.category==='流行'&&W.profile(s).presses===0);
+  pick('beginner','零基础也能吹','scale','',s=>s.category!=='练习'&&W.profile(s).level==='入门'&&W.profile(s).presses===0);
   pick('zeroslide','全库零按键 · 轻松吹','sun','',s=>s.category!=='练习'&&W.profile(s).presses===0);
+  for(const id of ['beginner','zeroslide']){
+    const sh=shelves.find(c=>c.id===id);
+    if(sh){sh.list.sort((a,b)=>W.profile(a).rank-W.profile(b).rank);sh.ranks=new Map(sh.list.map((s,i)=>[s.id,i]));}
+  }
   pick('classics','民歌与传统旋律','lake','茉莉花、康定情歌、送别、绿袖子、斯卡布罗集市、红河谷、友谊地久天长、奇异恩典、樱花、平安夜',s=>s.category==='民歌');
   pick('nursery','童年里的歌','sun','小星星、两只老虎、生日快乐',s=>s.category==='童谣');
   pick('slide','练习变音键','scale','按键练习、半音阶、绿袖子、致爱丽丝、土耳其进行曲、天空之城、Free Loop、等你下课',
@@ -11061,7 +11066,58 @@ window.Wind.cachedTracks={"pop-005":"H4sIAAAAAAACCu1WyW4bMQz9lYF8mIug0a7R/IrhSxO
     panel.addEventListener('close',stop,{once:true});
     return stop;
   }
-  W.lesson={phrase,tip,markup,bind};
+  const curriculum=[
+    {id:1,title:'第 1 课 · 持琴与干净单音',goal:'放松含琴、自然呼吸，吹响清晰不串孔的单音。',songId:'star',focus:'先用「慢练」稳住每个音的拍点，嘴唇轻轻包住单孔。'},
+    {id:2,title:'第 2 课 · 长音稳定与换气',goal:'保持气息均匀平稳，利用休止符自然换气不憋气。',songId:'breath',focus:'长音尾巴不要突然掉音，换气时肩膀保持放松。'},
+    {id:3,title:'第 3 课 · 中音区音阶与平移换孔',goal:'熟悉 4–7 孔中音区吹吸顺序，手带琴平滑移动。',songId:'scale',focus:'从 4 孔到 7 孔逐音走稳，先求准再提速。'},
+    {id:4,title:'第 4 课 · 吹吸转换与连奏',goal:'在同一把位流畅切换吹气与吸气，不额外加力。',songId:'always',focus:'遇到弧线连音保持同一口气，吹吸换向时嘴唇贴合不松动。'},
+    {id:5,title:'第 5 课 · 同音吐奏与节奏',goal:'用轻柔舌尖「嘟」分离连续同音，保持拍点稳定。',songId:'birthday',focus:'连续同音不要用喉咙憋断，第二下吐音稍轻。'},
+    {id:6,title:'第 6 课 · 跨孔与低音区控制',goal:'练习跨孔定位与 1–3 孔低音共鸣，避免漏气或哑音。',songId:'book-redriver',focus:'低音吸气放宽口腔，跨孔时用余光或手感先对准孔位。'},
+    {id:7,title:'第 7 课 · 变音键与同音替代',goal:'掌握侧面变音键按放时机，以及 C 音 4/5 孔、8/9 孔同音替代。',songId:'sky',focus:'先看橙色 ↑ 标记的按键音，用「循环练这段」单独攻克。'},
+    {id:8,title:'第 8 课 · 完整乐曲与伴奏合练',goal:'跟随推荐合奏与只听伴奏，完整演奏一首经典旋律。',songId:'song-haojiubujian',focus:'先开示范跟吹一遍，再切「只听伴奏」并配合 A–B 渐进提速。'}
+  ];
+  function hardspot(sequence){
+    if(!Array.isArray(sequence)||sequence.length<4)return null;
+    const events=[];
+    for(let i=0;i<sequence.length;i++){
+      if(!sequence[i].continued)events.push({s:sequence[i],pos:i});
+    }
+    if(events.length<4)return null;
+    let best=null;
+    for(let lo=0;lo<events.length;lo++){
+      let span=0,presses=0,leaps=0,fast=0,switches=0;
+      for(let hi=lo;hi<events.length;hi++){
+        const cur=events[hi].s,prev=hi>lo?events[hi-1].s:null;
+        span+=cur.seconds;
+        if(cur.n.m!==null&&cur.n.f){
+          if(cur.n.f.p)presses++;
+          if(cur.dur<.55)fast++;
+          if(prev?.n?.f){
+            if(Math.abs(cur.n.f.h-prev.n.f.h)>=3)leaps++;
+            if(cur.n.f.d!==prev.n.f.d&&cur.dur<.75)switches++;
+          }
+        }
+        if(hi-lo>=3&&span>=3.5){
+          const from=events[lo].pos,to=(events[hi+1]?.pos??sequence.length)-1;
+          const canLoop=sequence.slice(from,to+1).every((s,k)=>s.i===sequence[from].i+k);
+          const a=sequence[from].i,b=sequence[to].i;
+          if(canLoop&&a<b){
+            const score=(presses*3+leaps*2.2+fast*1.4+switches*1.1)/Math.max(1,hi-lo+1)+presses*.35;
+            if(!best||score>best.score)best={a,b,score,presses,leaps,fast,switches};
+          }
+          if(span>=7.5||hi-lo>=15)break;
+        }
+      }
+    }
+    if(!best)return null;
+    const tags=[];
+    if(best.presses)tags.push(best.presses+' 处变音键');
+    if(best.leaps)tags.push(best.leaps+' 次跨孔');
+    if(best.fast)tags.push(best.fast+' 个快音');
+    if(!tags.length)tags.push('节奏与吹吸转换');
+    return {...best,reason:tags.join('、')};
+  }
+  W.lesson={phrase,tip,markup,bind,curriculum,hardspot};
 })();
 ;
 /* Main practice room. All durable data stays in this browser. */
@@ -11822,9 +11878,18 @@ window.Wind.cachedTracks={"pop-005":"H4sIAAAAAAACCu1WyW4bMQz9lYF8mIug0a7R/IrhSxO
       '<p>'+(n.m===null?'这段时间不吹奏，准备下一个音。':!n.f?'音高不在当前口琴音域内，试试移调。':(n.hold?'连音期间保持上一个音的气流。':'')+(n.f.p?'按住变音键，':'松开变音键，')+'对准第 '+n.f.h+' 孔，'+(n.f.d?'轻轻向内吸气。':'平稳地向外吹气。'))+'</p>'+
       W.lesson.markup(data)+
       (labels&&n.opts.length>1?'<h3>这个音的所有指法</h3><div class="inline options note-choices">'+labels+'</div>':'')+
-      '<div class="actions"><button id="locate">回到谱面</button>'+(n.m!=null?'<button class="primary" id="oneSound">'+icon('play')+'单音试听</button>':'')+'</div>');
+      '<div class="actions"><button id="locate">回到谱面</button>'+(W.lesson.hardspot(player.plan.sequence)?'<button id="practiceHardspot">一键练本曲难点</button>':'')+(n.m!=null?'<button class="primary" id="oneSound">'+icon('play')+'单音试听</button>':'')+'</div>');
     $('locate').onclick=()=>{panel.close();follow(idx);};
     const stop=W.lesson.bind(data,session.bpm,setAB,player.opts.gentle);
+    if($('practiceHardspot'))$('practiceHardspot').onclick=()=>{
+      stop();panel.close();
+      const spot=W.lesson.hardspot(player.plan.sequence);
+      if(!spot)return;
+      setAB(spot.a,spot.b);
+      const base=W.timing.base(current);
+      if(session.bpm>base*.85)rampSpeed(Math.max(40,Math.round(base*.75)),true);
+      toast('已框选本曲难点（'+spot.reason+'），已进入循环练习');
+    };
     if($('oneSound'))$('oneSound').onclick=()=>{stop();auditionNote(true);};
   };
   $('goto').onclick=()=>{
@@ -12227,10 +12292,22 @@ window.Wind.cachedTracks={"pop-005":"H4sIAAAAAAACCu1WyW4bMQz9lYF8mIug0a7R/IrhSxO
       '<p><b>速度与跟练。</b>点播放器上的速度数字可以查看依据。1× 按曲目的时间线播放，保留已标出的速度变化。慢练会单独记住，手动加速只在本次有效。可以用 A–B 循环练两小节，麦克风按钮能检查音高。</p>'+
       '<p><b>导入校对。</b>点预览里的音符，听口琴、原声片段或前后几个音。用升降半音和八度按钮改音，连音会一起改。调整时值后请重新核对节奏。</p>'+
       '<p><b>存成图片。</b>点曲名旁的「导出」，选择「下载曲谱图片」。可只存 A–B 选段，多页谱可一次打包下载。导入任意一页听风原始 PNG 能恢复所保存的整份谱。压缩图需要重新识别。</p>'+
-      '<p class="hint">空格播放 / 暂停，← → 逐音，Home 回到开头，/ 搜曲，Esc 退出专注。浅橙色背景指示当前音，橙色 × 表示超音域。可通过移调调整音域。</p></div>');
+      '<p class="hint">空格播放 / 暂停，← → 逐音，Home 回到开头，/ 搜曲，Esc 退出专注。浅橙色背景指示当前音，橙色 × 表示超音域。可通过移调调整音域。</p></div><div class="actions"><button type="button" class="primary" id="openCourse">系统入门八课</button><button type="button" data-close>知道了</button></div>');
     const example=W.arrange(W.parse('5 6 #5 b7',60),0);
     W.score.render($('example'),example,{root:60,meter:'4/4',mode:'all',width:365,zoom:100});
     $('example').onclick=e=>{let cell=e.target.closest('[data-i]');if(cell)audio.testTone(example[+cell.dataset.i].m,prefs.sound);};
+    if($('openCourse'))$('openCourse').onclick=()=>{
+      openPanel('半音阶口琴 · 系统入门八课',
+        '<p>从零基础单音、呼吸换气到变音键与完整伴奏合练，按顺序逐步过关。点「开始本课」直接加载对应练习谱。</p><div class="stack">'+
+        W.lesson.curriculum.map(c=>'<div class="between" style="gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))"><div><b>'+esc(c.title)+'</b><div class="hint">'+esc(c.goal)+'<br>'+esc(c.focus)+'</div></div><button type="button" class="primary" data-lesson-song="'+esc(c.songId)+'">开始本课</button></div>').join('')+
+        '</div><div class="actions"><button type="button" id="backHelp">返回指南</button><button type="button" data-close>关闭</button></div>','wide');
+      $('backHelp').onclick=help;
+      body.querySelectorAll('[data-lesson-song]').forEach(b=>b.onclick=()=>{
+        const id=b.dataset.lessonSong;panel.close();selectSong(id);
+        const lessonItem=W.lesson.curriculum.find(c=>c.songId===id);
+        if(lessonItem)toast(lessonItem.title+'：'+lessonItem.focus);
+      });
+    };
   }
   $('learn').onclick=help;
   function backup(){

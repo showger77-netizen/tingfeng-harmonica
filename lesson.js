@@ -97,5 +97,56 @@
     panel.addEventListener('close',stop,{once:true});
     return stop;
   }
-  W.lesson={phrase,tip,markup,bind};
+  const curriculum=[
+    {id:1,title:'第 1 课 · 持琴与干净单音',goal:'放松含琴、自然呼吸，吹响清晰不串孔的单音。',songId:'star',focus:'先用「慢练」稳住每个音的拍点，嘴唇轻轻包住单孔。'},
+    {id:2,title:'第 2 课 · 长音稳定与换气',goal:'保持气息均匀平稳，利用休止符自然换气不憋气。',songId:'breath',focus:'长音尾巴不要突然掉音，换气时肩膀保持放松。'},
+    {id:3,title:'第 3 课 · 中音区音阶与平移换孔',goal:'熟悉 4–7 孔中音区吹吸顺序，手带琴平滑移动。',songId:'scale',focus:'从 4 孔到 7 孔逐音走稳，先求准再提速。'},
+    {id:4,title:'第 4 课 · 吹吸转换与连奏',goal:'在同一把位流畅切换吹气与吸气，不额外加力。',songId:'always',focus:'遇到弧线连音保持同一口气，吹吸换向时嘴唇贴合不松动。'},
+    {id:5,title:'第 5 课 · 同音吐奏与节奏',goal:'用轻柔舌尖「嘟」分离连续同音，保持拍点稳定。',songId:'birthday',focus:'连续同音不要用喉咙憋断，第二下吐音稍轻。'},
+    {id:6,title:'第 6 课 · 跨孔与低音区控制',goal:'练习跨孔定位与 1–3 孔低音共鸣，避免漏气或哑音。',songId:'book-redriver',focus:'低音吸气放宽口腔，跨孔时用余光或手感先对准孔位。'},
+    {id:7,title:'第 7 课 · 变音键与同音替代',goal:'掌握侧面变音键按放时机，以及 C 音 4/5 孔、8/9 孔同音替代。',songId:'sky',focus:'先看橙色 ↑ 标记的按键音，用「循环练这段」单独攻克。'},
+    {id:8,title:'第 8 课 · 完整乐曲与伴奏合练',goal:'跟随推荐合奏与只听伴奏，完整演奏一首经典旋律。',songId:'song-haojiubujian',focus:'先开示范跟吹一遍，再切「只听伴奏」并配合 A–B 渐进提速。'}
+  ];
+  function hardspot(sequence){
+    if(!Array.isArray(sequence)||sequence.length<4)return null;
+    const events=[];
+    for(let i=0;i<sequence.length;i++){
+      if(!sequence[i].continued)events.push({s:sequence[i],pos:i});
+    }
+    if(events.length<4)return null;
+    let best=null;
+    for(let lo=0;lo<events.length;lo++){
+      let span=0,presses=0,leaps=0,fast=0,switches=0;
+      for(let hi=lo;hi<events.length;hi++){
+        const cur=events[hi].s,prev=hi>lo?events[hi-1].s:null;
+        span+=cur.seconds;
+        if(cur.n.m!==null&&cur.n.f){
+          if(cur.n.f.p)presses++;
+          if(cur.dur<.55)fast++;
+          if(prev?.n?.f){
+            if(Math.abs(cur.n.f.h-prev.n.f.h)>=3)leaps++;
+            if(cur.n.f.d!==prev.n.f.d&&cur.dur<.75)switches++;
+          }
+        }
+        if(hi-lo>=3&&span>=3.5){
+          const from=events[lo].pos,to=(events[hi+1]?.pos??sequence.length)-1;
+          const canLoop=sequence.slice(from,to+1).every((s,k)=>s.i===sequence[from].i+k);
+          const a=sequence[from].i,b=sequence[to].i;
+          if(canLoop&&a<b){
+            const score=(presses*3+leaps*2.2+fast*1.4+switches*1.1)/Math.max(1,hi-lo+1)+presses*.35;
+            if(!best||score>best.score)best={a,b,score,presses,leaps,fast,switches};
+          }
+          if(span>=7.5||hi-lo>=15)break;
+        }
+      }
+    }
+    if(!best)return null;
+    const tags=[];
+    if(best.presses)tags.push(best.presses+' 处变音键');
+    if(best.leaps)tags.push(best.leaps+' 次跨孔');
+    if(best.fast)tags.push(best.fast+' 个快音');
+    if(!tags.length)tags.push('节奏与吹吸转换');
+    return {...best,reason:tags.join('、')};
+  }
+  W.lesson={phrase,tip,markup,bind,curriculum,hardspot};
 })();

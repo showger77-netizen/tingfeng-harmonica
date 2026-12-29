@@ -756,9 +756,18 @@
       '<p>'+(n.m===null?'这段时间不吹奏，准备下一个音。':!n.f?'音高不在当前口琴音域内，试试移调。':(n.hold?'连音期间保持上一个音的气流。':'')+(n.f.p?'按住变音键，':'松开变音键，')+'对准第 '+n.f.h+' 孔，'+(n.f.d?'轻轻向内吸气。':'平稳地向外吹气。'))+'</p>'+
       W.lesson.markup(data)+
       (labels&&n.opts.length>1?'<h3>这个音的所有指法</h3><div class="inline options note-choices">'+labels+'</div>':'')+
-      '<div class="actions"><button id="locate">回到谱面</button>'+(n.m!=null?'<button class="primary" id="oneSound">'+icon('play')+'单音试听</button>':'')+'</div>');
+      '<div class="actions"><button id="locate">回到谱面</button>'+(W.lesson.hardspot(player.plan.sequence)?'<button id="practiceHardspot">一键练本曲难点</button>':'')+(n.m!=null?'<button class="primary" id="oneSound">'+icon('play')+'单音试听</button>':'')+'</div>');
     $('locate').onclick=()=>{panel.close();follow(idx);};
     const stop=W.lesson.bind(data,session.bpm,setAB,player.opts.gentle);
+    if($('practiceHardspot'))$('practiceHardspot').onclick=()=>{
+      stop();panel.close();
+      const spot=W.lesson.hardspot(player.plan.sequence);
+      if(!spot)return;
+      setAB(spot.a,spot.b);
+      const base=W.timing.base(current);
+      if(session.bpm>base*.85)rampSpeed(Math.max(40,Math.round(base*.75)),true);
+      toast('已框选本曲难点（'+spot.reason+'），已进入循环练习');
+    };
     if($('oneSound'))$('oneSound').onclick=()=>{stop();auditionNote(true);};
   };
   $('goto').onclick=()=>{
@@ -1161,10 +1170,22 @@
       '<p><b>速度与跟练。</b>点播放器上的速度数字可以查看依据。1× 按曲目的时间线播放，保留已标出的速度变化。慢练会单独记住，手动加速只在本次有效。可以用 A–B 循环练两小节，麦克风按钮能检查音高。</p>'+
       '<p><b>导入校对。</b>点预览里的音符，听口琴、原声片段或前后几个音。用升降半音和八度按钮改音，连音会一起改。调整时值后请重新核对节奏。</p>'+
       '<p><b>存成图片。</b>点曲名旁的「导出」，选择「下载曲谱图片」。可只存 A–B 选段，多页谱可一次打包下载。导入任意一页听风原始 PNG 能恢复所保存的整份谱。压缩图需要重新识别。</p>'+
-      '<p class="hint">空格播放 / 暂停，← → 逐音，Home 回到开头，/ 搜曲，Esc 退出专注。浅橙色背景指示当前音，橙色 × 表示超音域。可通过移调调整音域。</p></div>');
+      '<p class="hint">空格播放 / 暂停，← → 逐音，Home 回到开头，/ 搜曲，Esc 退出专注。浅橙色背景指示当前音，橙色 × 表示超音域。可通过移调调整音域。</p></div><div class="actions"><button type="button" class="primary" id="openCourse">系统入门八课</button><button type="button" data-close>知道了</button></div>');
     const example=W.arrange(W.parse('5 6 #5 b7',60),0);
     W.score.render($('example'),example,{root:60,meter:'4/4',mode:'all',width:365,zoom:100});
     $('example').onclick=e=>{let cell=e.target.closest('[data-i]');if(cell)audio.testTone(example[+cell.dataset.i].m,prefs.sound);};
+    if($('openCourse'))$('openCourse').onclick=()=>{
+      openPanel('半音阶口琴 · 系统入门八课',
+        '<p>从零基础单音、呼吸换气到变音键与完整伴奏合练，按顺序逐步过关。点「开始本课」直接加载对应练习谱。</p><div class="stack">'+
+        W.lesson.curriculum.map(c=>'<div class="between" style="gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))"><div><b>'+esc(c.title)+'</b><div class="hint">'+esc(c.goal)+'<br>'+esc(c.focus)+'</div></div><button type="button" class="primary" data-lesson-song="'+esc(c.songId)+'">开始本课</button></div>').join('')+
+        '</div><div class="actions"><button type="button" id="backHelp">返回指南</button><button type="button" data-close>关闭</button></div>','wide');
+      $('backHelp').onclick=help;
+      body.querySelectorAll('[data-lesson-song]').forEach(b=>b.onclick=()=>{
+        const id=b.dataset.lessonSong;panel.close();selectSong(id);
+        const lessonItem=W.lesson.curriculum.find(c=>c.songId===id);
+        if(lessonItem)toast(lessonItem.title+'：'+lessonItem.focus);
+      });
+    };
   }
   $('learn').onclick=help;
   function backup(){
