@@ -18,7 +18,8 @@ FAVORITES = """童话 海阔天空 千千阙歌 如愿 一路生花 漠河舞厅
 我记得 若把你 飞鸟和蝉 下山 白月光与朱砂痣 错位时空 走马 无名的人 如它所是 愿与愁 小美满 兰亭序
 花海 红昭愿 牵丝戏 是妈妈是女儿 你的答案 山水之间 一笑江湖 半生雪 水星记 可可托海的牧羊人 成都
 漂洋过海来看你 风继续吹 一生何求 偏偏喜欢你 万水千山总是情 一生所爱 难念的经 夕阳之歌 沉默是金
-倩女幽魂 故乡的云 水手 大海 一剪梅 直到世界尽头 千与千寻 天空之城 朋友别哭 海底 普通朋友 平凡之路""".split()
+倩女幽魂 故乡的云 水手 大海 一剪梅 直到世界尽头 千与千寻 天空之城 朋友别哭 海底 普通朋友 平凡之路
+梁祝 铃儿响叮当 Butterfly 原来的我 知足 倔强 无羁 赤伶""".split()
 
 # Use the application's own title normalization, edition ranking and parser.
 BOOT = """
@@ -56,7 +57,7 @@ for(const d of rows){
   const priority=favorites.has(k)?4:frequent.has(k)||artist==='陈奕迅'?3:heat.has(k)?2:1;
   const weight=(artist?90:0)+(heat.has(k)?125+Math.round(Math.log2(1+heat.get(k))*2):0);
   const tags=W.finder.plazaTags({...d,draft:d});
-  ranked.push({filename:d.filename,key:k,priority,weight,notes:d.notes,signed:!!artist,...tags});
+  ranked.push({filename:d.filename,key:k,priority,weight,notes:d.notes,signed:!!artist,harmonica:d.title.includes('口琴'),...tags});
 }
 console.log(JSON.stringify({revision:W.jpIndex.revision,rows:ranked}));
 """
@@ -135,7 +136,7 @@ def build():
         by_file = {r['filename']:r for r in ranked}
         rows = [by_file[name] for name in retained]
         titles = {r['key'] for r in rows}
-        for group, limit in [('favorites',200),('screen',310),('classic',360),('folk',350),
+        for group, limit in [('harmonica',50),('favorites',200),('screen',310),('classic',360),('folk',350),
                              ('west',120),('all',TARGET)]:
             count = 0
             for row in ranked:
