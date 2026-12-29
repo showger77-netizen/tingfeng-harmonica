@@ -1,0 +1,1 @@
+window.Wind.olderEditions={};

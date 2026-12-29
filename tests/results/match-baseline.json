@@ -1,0 +1,522 @@
+{
+  "scores": 2352,
+  "exact": 2272,
+  "dirty": 2277,
+  "eligible": 2336,
+  "wrong": [
+    {
+      "id": "pop-609",
+      "kind": "dirty",
+      "speed": 60.839999999999996,
+      "bpm": 59.746589575205476,
+      "shift": 5,
+      "offset": 23.15877019471485,
+      "matches": 54,
+      "span": 32.68694703780294
+    },
+    {
+      "id": "pop-465",
+      "kind": "dirty",
+      "speed": 70.19999999999999,
+      "bpm": 70.34234770833882,
+      "shift": 4,
+      "offset": -167.21747025559083,
+      "matches": 41,
+      "span": 25.00345402129926
+    },
+    {
+      "id": "pop-763",
+      "kind": "dirty",
+      "speed": 74.88,
+      "bpm": 73.66827093235804,
+      "shift": 5,
+      "offset": -41.46445108790548,
+      "matches": 20,
+      "span": 51.499051688948455
+    },
+    {
+      "id": "book-spring",
+      "kind": "dirty",
+      "speed": 95.67161438740789,
+      "bpm": 98.02708609552569,
+      "shift": 5,
+      "offset": -1.793751624422626,
+      "matches": 27,
+      "span": 14.731967817299104
+    },
+    {
+      "id": "hook-kygzl-zjoKB",
+      "kind": "exact",
+      "speed": 85.22856582711451,
+      "bpm": 87.04664921163047,
+      "shift": 5,
+      "offset": -12.370916731039458,
+      "matches": 57,
+      "span": 36.711810994766
+    },
+    {
+      "id": "hook-kygzl-zjoKB",
+      "kind": "dirty",
+      "speed": 85.22856582711451,
+      "bpm": 86.55201825932878,
+      "shift": 5,
+      "offset": -9.588346106001453,
+      "matches": 73,
+      "span": 42.92977126730184
+    },
+    {
+      "id": "hook-QLgnQeQYm-V",
+      "kind": "dirty",
+      "speed": 74.98386951033025,
+      "bpm": 76.23529860676156,
+      "shift": 5,
+      "offset": -12.35197422057459,
+      "matches": 57,
+      "span": 33.62802566655424
+    },
+    {
+      "id": "hook-VMgJRkGagqK",
+      "kind": "dirty",
+      "speed": 99.50336640413153,
+      "bpm": 97.58134137010516,
+      "shift": 5,
+      "offset": -7.586285461455441,
+      "matches": 72,
+      "span": 25.803565767999462
+    },
+    {
+      "id": "hook-WeglnaqlorY",
+      "kind": "dirty",
+      "speed": 64.51358664120315,
+      "bpm": 62.464663103984826,
+      "shift": 5,
+      "offset": -13.349212660624556,
+      "matches": 49,
+      "span": 37.06345707307596
+    },
+    {
+      "id": "hook-jDgXRkjEoKl",
+      "kind": "dirty",
+      "speed": 110.46204126193653,
+      "bpm": 108.64454970387895,
+      "shift": 5,
+      "offset": -10.110280158381464,
+      "matches": 45,
+      "span": 21.199082444647168
+    },
+    {
+      "id": "hook-yvmrqMyloOW",
+      "kind": "dirty",
+      "speed": 99.13315624013543,
+      "bpm": 96.84192316790192,
+      "shift": 5,
+      "offset": -6.3998528052851835,
+      "matches": 61,
+      "span": 19.28802725387717
+    },
+    {
+      "id": "hook-ZOxVzJMBxdq",
+      "kind": "dirty",
+      "speed": 89.13588227275294,
+      "bpm": 87.58732752253786,
+      "shift": 5,
+      "offset": -4.835033602828981,
+      "matches": 69,
+      "span": 20.101906011454858
+    },
+    {
+      "id": "hook-QLgnMbYvm-V",
+      "kind": "dirty",
+      "speed": 103.74825398517305,
+      "bpm": 106.51850402157702,
+      "shift": 5,
+      "offset": -1.152456281069023,
+      "matches": 56,
+      "span": 12.446321542131498
+    },
+    {
+      "id": "hook-LAgQBOLlxyO",
+      "kind": "exact",
+      "speed": 73.90550309161189,
+      "bpm": 75.18467800865407,
+      "shift": 5,
+      "offset": -4.391741812067821,
+      "matches": 57,
+      "span": 28.187914469882607
+    },
+    {
+      "id": "hook-JNgqlwYrmrz",
+      "kind": "dirty",
+      "speed": 66.13809449068503,
+      "bpm": 67.55225334531521,
+      "shift": 5,
+      "offset": -8.36325770356142,
+      "matches": 33,
+      "span": 33.227679844401266
+    },
+    {
+      "id": "hook-ZbgOakZ_onY",
+      "kind": "exact",
+      "speed": 95.34867159722373,
+      "bpm": 96.80885124945031,
+      "shift": 5,
+      "offset": -6.483123484971076,
+      "matches": 46,
+      "span": 27.080991473143754
+    },
+    {
+      "id": "hook-WeglAbAvxrY",
+      "kind": "dirty",
+      "speed": 73.32747761898209,
+      "bpm": 74.42797355033822,
+      "shift": 5,
+      "offset": -17.356782867790223,
+      "matches": 11,
+      "span": 6.10957225130772
+    },
+    {
+      "id": "hook-NLAgQEOEgyO",
+      "kind": "dirty",
+      "speed": 130.05315125416033,
+      "bpm": 132.37718658763484,
+      "shift": 5,
+      "offset": -3.208504965323163,
+      "matches": 38,
+      "span": 19.857139925999217
+    },
+    {
+      "id": "hook-eWxL--P_oaK",
+      "kind": "dirty",
+      "speed": 110.09872617304791,
+      "bpm": 114.62546140804962,
+      "shift": 5,
+      "offset": -1.37553141819199,
+      "matches": 34,
+      "span": 16.648546296809066
+    },
+    {
+      "id": "hook-ROmNzwjEmNw",
+      "kind": "exact",
+      "speed": 88.6207189871557,
+      "bpm": 90.48000324250972,
+      "shift": 5,
+      "offset": -3.8693587382429993,
+      "matches": 28,
+      "span": 18.281165155462226
+    },
+    {
+      "id": "hook-LAgQWKLloyO",
+      "kind": "dirty",
+      "speed": 99.80581230372191,
+      "bpm": 98.2859886659974,
+      "shift": 5,
+      "offset": -4.618699914751826,
+      "matches": 31,
+      "span": 19.240379321102335
+    },
+    {
+      "id": "hook-JkmZbOpPmqn",
+      "kind": "exact",
+      "speed": 92.24900798682356,
+      "bpm": 90.09269925842507,
+      "shift": 5,
+      "offset": -4.04789076262518,
+      "matches": 22,
+      "span": 12.682250200100873
+    },
+    {
+      "id": "hook-JkmZbOpPmqn",
+      "kind": "dirty",
+      "speed": 92.24900798682356,
+      "bpm": 89.94843474213339,
+      "shift": 5,
+      "offset": -1.7052315416591846,
+      "matches": 26,
+      "span": 14.450876457931363
+    },
+    {
+      "id": "hook-JkmZvXJamqn",
+      "kind": "dirty",
+      "speed": 145.87964178994298,
+      "bpm": 151.74359248560822,
+      "shift": 5,
+      "offset": 0.6946613583893244,
+      "matches": 25,
+      "span": 9.865882648398388
+    },
+    {
+      "id": "hook-AaoGOnPEoeQ",
+      "kind": "exact",
+      "speed": 122.58664917789399,
+      "bpm": 124.64578975154996,
+      "shift": 5,
+      "offset": -0.327683936491006,
+      "matches": 26,
+      "span": 9.61279232254682
+    },
+    {
+      "id": "hook-ZOxVZ-YMxdq",
+      "kind": "dirty",
+      "speed": 119.09511158769949,
+      "bpm": 114.97671649551307,
+      "shift": 5,
+      "offset": -1.5528046708224732,
+      "matches": 20,
+      "span": 7.584977226841907
+    },
+    {
+      "id": "hook-nvgyyLQrgkA",
+      "kind": "dirty",
+      "speed": 122.33120821825227,
+      "bpm": 125.66990355063271,
+      "shift": 5,
+      "offset": 4.051930979380074,
+      "matches": 16,
+      "span": 9.544757549625427
+    },
+    {
+      "id": "hook-VMgJZEaVgqK",
+      "kind": "exact",
+      "speed": 72.07854944790714,
+      "bpm": 73.39682728890237,
+      "shift": 5,
+      "offset": 4.017988889084529,
+      "matches": 15,
+      "span": 7.2768528781100414
+    },
+    {
+      "id": "hook-RPxeKavPmb_",
+      "kind": "dirty",
+      "speed": 63.1279135359195,
+      "bpm": 64.07985211708274,
+      "shift": 5,
+      "offset": 4.493403513090386,
+      "matches": 17,
+      "span": 6.670709047751422
+    },
+    {
+      "id": "hook-AaoGELGPgeQ",
+      "kind": "exact",
+      "speed": 95.36314667777856,
+      "bpm": 100.58130008601843,
+      "shift": 5,
+      "offset": 0.6160035726488253,
+      "matches": 20,
+      "span": 10.102295281025517
+    }
+  ],
+  "negative": 7056,
+  "unexpected": [
+    {
+      "id": "pop-239",
+      "against": "pop-256",
+      "source": "可乐",
+      "heard": "囚鸟",
+      "bpm": 123.82410146614,
+      "shift": 11,
+      "offset": 47.72292996082905,
+      "matches": 10,
+      "span": 6.172631362189783
+    },
+    {
+      "id": "pop-284",
+      "against": "hook-bWgM-ABXglX",
+      "source": "天在下雨我在想你",
+      "heard": "When I Needed You",
+      "bpm": 180.2432345103546,
+      "shift": 0,
+      "offset": -16.960163556184163,
+      "matches": 10,
+      "span": 6.1505615177882635
+    },
+    {
+      "id": "pop-388",
+      "against": "pop-524",
+      "source": "悟",
+      "heard": "曾经爱过你",
+      "bpm": 124.6072900061077,
+      "shift": 2,
+      "offset": -83.94178769840387,
+      "matches": 12,
+      "span": 6.109296066834844
+    },
+    {
+      "id": "pop-538",
+      "against": "pop-556",
+      "source": "朋友名义",
+      "heard": "殇雪",
+      "bpm": 54.91910624188498,
+      "shift": 9,
+      "offset": -0.6434803070943893,
+      "matches": 11,
+      "span": 7.941765933453283
+    },
+    {
+      "id": "pop-563",
+      "against": "hook-Abm_DWpPgak",
+      "source": "永远是朋友",
+      "heard": "Love Yourself",
+      "bpm": 103.85959522705154,
+      "shift": 4,
+      "offset": -51.762415588344844,
+      "matches": 11,
+      "span": 8.378018511494899
+    },
+    {
+      "id": "pop-570",
+      "against": "hook-zngRQnaMmJj",
+      "source": "洋葱",
+      "heard": "Lets Get Lost",
+      "bpm": 58.9334729603244,
+      "shift": 7,
+      "offset": -87.26239537348933,
+      "matches": 12,
+      "span": 9.54340506270129
+    },
+    {
+      "id": "pop-775",
+      "against": "hook-nJmBPZNAxAV",
+      "source": "该死的懦弱",
+      "heard": "Paperback Writer",
+      "bpm": 100.88831633695851,
+      "shift": 11,
+      "offset": 8.39419517162725,
+      "matches": 13,
+      "span": 6.8309393685780595
+    },
+    {
+      "id": "pop-792",
+      "against": "hook-nZgWPRvrxry",
+      "source": "走江南",
+      "heard": "Rich Love Ft Seeb",
+      "bpm": 100.46024627207231,
+      "shift": 10,
+      "offset": -39.65534710988816,
+      "matches": 11,
+      "span": 7.556969233027873
+    },
+    {
+      "id": "pop-805",
+      "against": "hook-KexEQPMwx_B",
+      "source": "这一生回忆有你就足够",
+      "heard": "A Rush of Blood to the Head",
+      "bpm": 62.484356660843616,
+      "shift": 9,
+      "offset": -168.02176934001554,
+      "matches": 16,
+      "span": 20.17825681324354
+    },
+    {
+      "id": "hook-ZOxV-pGNgdq",
+      "against": "hook-nvgyAK_rgkA",
+      "source": "West Coast",
+      "heard": "Maybe I’m Amazed",
+      "bpm": 115.95854543187146,
+      "shift": 1,
+      "offset": 8.172952077747457,
+      "matches": 14,
+      "span": 9.086187297382278
+    },
+    {
+      "id": "hook-RzojwOeLmDe",
+      "against": "hook-JkmZNeyZmqn",
+      "source": "Its Time",
+      "heard": "The Scientist",
+      "bpm": 72.51642381154345,
+      "shift": 8,
+      "offset": 5.384843580338333,
+      "matches": 10,
+      "span": 6.198252007169452
+    },
+    {
+      "id": "hook-WeglnBXlorY",
+      "against": "hook-ZOxV-ywagdq",
+      "source": "Treacherous",
+      "heard": "スウィートドーナッツ",
+      "bpm": 84.50102034023864,
+      "shift": 7,
+      "offset": -18.609322442311516,
+      "matches": 10,
+      "span": 6.4241591878919415
+    },
+    {
+      "id": "hook-JNgqlWNXmrz",
+      "against": "pop-256",
+      "source": "Fucked my Way Up to the Top",
+      "heard": "囚鸟",
+      "bpm": 110.72865137949874,
+      "shift": 1,
+      "offset": 33.48953294061761,
+      "matches": 10,
+      "span": 10.100157759119483
+    },
+    {
+      "id": "hook-JNgqMLKwgrz",
+      "against": "hook-ANmpWAjOoyM",
+      "source": "Hurricane",
+      "heard": "High Speed",
+      "bpm": 81.68801749042429,
+      "shift": 3,
+      "offset": 8.560923840876567,
+      "matches": 12,
+      "span": 9.790725437361596
+    },
+    {
+      "id": "hook-jDgXVMNnoKl",
+      "against": "hook-nJmBGNPbgAV",
+      "source": "Stuck on Fuckin You",
+      "heard": "New Man",
+      "bpm": 82.82965981521885,
+      "shift": 5,
+      "offset": 4.049578010621742,
+      "matches": 13,
+      "span": 7.4226517798654115
+    },
+    {
+      "id": "hook-WeglGYYLmrY",
+      "against": "pop-305",
+      "source": "The Show Must Go on",
+      "heard": "如果这就是爱情",
+      "bpm": 77.69537062912049,
+      "shift": 1,
+      "offset": 0.08991486090849854,
+      "matches": 11,
+      "span": 9.588515458741218
+    },
+    {
+      "id": "hook-lamknjLwoDM",
+      "against": "hook-yvmrdqYVxOW",
+      "source": "34 35",
+      "heard": "Superstition",
+      "bpm": 89.86267255558549,
+      "shift": 1,
+      "offset": 6.166876803634231,
+      "matches": 11,
+      "span": 6.045250785232107
+    },
+    {
+      "id": "hook-KexEeDMex_B",
+      "against": "hook-yvgPqQXdxYq",
+      "source": "Express Yourself",
+      "heard": "If I Needed Someone",
+      "bpm": 85.88896705611567,
+      "shift": 11,
+      "offset": -6.953664802635658,
+      "matches": 10,
+      "span": 8.264953792941679
+    },
+    {
+      "id": "hook-nJmBkZzEgAV",
+      "against": "always",
+      "source": "First Time",
+      "heard": "永远常在",
+      "bpm": 136.69150504066948,
+      "shift": 4,
+      "offset": 6.94078604894374,
+      "matches": 13,
+      "span": 9.612470164444183
+    }
+  ],
+  "slowest": 46.67360000000008,
+  "seconds": 6.040332500000001
+}

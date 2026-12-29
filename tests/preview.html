@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143e38">
+<meta name="description" content="给 C 调 12 孔半音阶口琴的三行对照谱、图片与音频转谱和跟练工具。">
+<title>听风 · 口琴练习室</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="wrap top-inner">
+    <a href="#practice" class="brand" aria-label="听风口琴首页"><img width="40" height="40" alt="" src="assets/mark.svg"><b>听风</b></a>
+    <nav aria-label="主导航">
+      <button class="active" id="practiceTab" data-view="practice">读谱练习</button>
+      <button id="guideTab" data-view="guide">孔位对照</button>
+      <button id="statsTab" data-view="stats">练习记录</button>
+    </nav>
+    <div class="inline head-right"><span class="instrument"><i data-icon="harp"></i>C 调 · 12 孔</span>
+    <button id="add" class="primary"><i data-icon="plus"></i>导入转谱</button>
+    <button id="settings" class="icon" title="练习设置与帮助"><i data-icon="settings"></i></button></div>
+  </div>
+</header>
+<div id="shade" hidden></div>
+<main id="practice" class="wrap workspace">
+  <aside id="shelf" aria-label="曲谱库">
+    <div class="shelf-head">
+      <div class="between"><h2>曲谱库 <small id="total"></small></h2>
+      <button class="icon" id="libraryTools" title="曲库备份与恢复"><i data-icon="folder"></i></button><button class="icon mobile" id="closeShelf" title="关闭曲库"><i data-icon="x"></i></button></div>
+      <div class="searchbox"><i data-icon="search"></i><input id="query" type="search" placeholder="搜曲名、作者或拼音" aria-label="搜索曲谱" maxlength="80"><kbd>/</kbd></div>
+      <div class="filters" id="filters">
+        <button data-filter="all" class="active">全部</button>
+        <button data-filter="fav">收藏</button>
+        <button data-filter="mine">我的</button>
+        <button data-filter="recent">最近</button>
+      </div>
+      <div class="between mini"><select id="genre" aria-label="曲目分类"><option value="">全部分类</option></select>
+      <select id="sort" aria-label="曲目排序"><option value="top">推荐顺序</option><option value="easy">简单优先</option><option value="name">曲名排序</option></select></div>
+    </div>
+    <div id="songs"></div>
+    <button id="online" class="online"><i data-icon="globe"></i>搜索在线曲谱 <i data-icon="right"></i></button>
+  </aside>
+  <article id="reader">
+    <button id="openShelf" class="mobile lib-open"><i data-icon="library"></i>切换曲谱 <i data-icon="down"></i></button>
+    <section id="sheet">
+      <div class="hero">
+        <div class="landscape" id="landscape"></div>
+        <div class="hero-text">
+          <div class="song-line"><h1 id="title"></h1><button id="fav" class="icon" title="收藏曲谱"></button></div>
+          <div class="sub" id="subtitle"></div>
+          <div class="meta" id="meta"></div>
+        </div>
+        <div class="hero-actions">
+          <button id="edit" class="soft" title="编辑简谱"><i data-icon="edit"></i><span>编辑</span></button>
+          <button id="output" class="soft" title="导出与打印"><i data-icon="download"></i><span>导出</span></button>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="inline compact">
+          <label class="seg"><i data-icon="layers"></i><select id="mode" aria-label="谱面类型"><option value="all">三行对照</option><option value="number">简谱＋孔位</option><option value="staff">五线谱＋孔位</option><option value="tab">仅看孔位</option></select></label>
+          <button id="transpose" class="tool" title="移调和音域适配"><i data-icon="tune"></i><span>移调 <b id="shift"></b></span></button>
+          <button id="ab" class="tool" title="分段循环"><i data-icon="repeat"></i><span>A–B <span class="optional">循环</span></span></button>
+        </div>
+        <div class="inline compact end">
+          <button class="icon optional" id="smaller" title="缩小谱面"><i data-icon="minus"></i></button>
+          <button id="zoom" class="tool optional" title="恢复默认大小">100%</button>
+          <button class="icon optional" id="bigger" title="放大谱面"><i data-icon="plus"></i></button>
+          <button class="icon" id="more" title="谱面选项"><i data-icon="sliders"></i></button>
+          <button class="icon" id="focus" title="专注练习"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div id="loopBar" class="notice" hidden></div>
+      <div id="warning" class="notice" hidden></div>
+      <div id="legend">
+        <div class="inline key-legend">
+          <span><b>3</b>吹气</span><span><b class="circle">3</b>吸气</span>
+          <span><b class="press">3</b>按键吹</span><span><b class="press circle">3</b>按键吸</span>
+        </div>
+        <button id="learn" class="link"><i data-icon="help"></i>读谱说明</button>
+      </div>
+      <div id="score" aria-label="点击谱面音符试听或定位"></div>
+      <p id="source"></p>
+    </section>
+  </article>
+</main>
+<main id="guide" class="wrap extra" hidden></main>
+<main id="stats" class="wrap extra" hidden></main>
+<footer id="player">
+  <div id="seekWrap"><div id="played"></div><input id="seek" type="range" min="0" max="100" step="0.001" value="0" aria-label="播放位置"></div>
+  <div class="wrap deck">
+    <div class="live">
+      <div class="current"><div id="liveMark"></div><div><strong id="cue">准备</strong><div id="pitch"></div></div></div>
+      <div class="harp" id="holes" aria-label="当前口琴孔位"></div>
+    </div>
+    <div class="transport">
+      <button class="icon" id="loop" title="单曲循环"><i data-icon="repeat"></i></button>
+      <button class="icon" id="prev" title="上一个音（左方向键）"><i data-icon="prev"></i></button>
+      <button id="play" title="播放或暂停（空格）"><i data-icon="play"></i></button>
+      <button class="icon" id="next" title="下一个音（右方向键）"><i data-icon="next"></i></button>
+      <button class="icon" id="back" title="回到开头（Home）"><i data-icon="restart"></i></button>
+    </div>
+    <div class="play-tools">
+      <span id="time"></span>
+      <button id="tempo" class="tempo" title="调整速度"><i data-icon="note"></i><span id="bpm"></span></button>
+      <button id="metro" class="icon" title="节拍器开关"><i data-icon="metro"></i></button>
+      <button id="listen" class="icon" title="听我吹 · 识音跟练"><i data-icon="mic"></i></button>
+      <button id="volume" class="icon" title="音色与音量"><i data-icon="volume"></i></button>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="dialog-top"><h2 id="panelTitle"></h2><button class="icon" data-close title="关闭"><i data-icon="x"></i></button></div>
+  <div class="dialog-body" id="panelBody"></div>
+</dialog>
+<dialog id="importer" aria-label="导入转谱">
+  <div class="dialog-top"><h2 id="importTitle">导入转谱</h2><span class="local hint"><i data-icon="lock"></i>文件只在本机处理</span><button class="icon" data-close title="关闭"><i data-icon="x"></i></button></div>
+  <div id="importTabs" class="import-tabs">
+    <button data-tab="image" class="active"><i data-icon="picture"></i>图片识谱</button>
+    <button data-tab="audio"><i data-icon="wave"></i>音频转谱</button>
+    <button data-tab="file"><i data-icon="file"></i>乐谱文件</button>
+    <button data-tab="text"><i data-icon="edit"></i>输入简谱</button>
+  </div>
+  <div class="dialog-body import-body">
+    <div id="dropzone">
+      <div id="imageTab">
+        <label class="drop"><i data-icon="picture"></i><span><b id="imageLabel">选择、拖入或粘贴谱图</b><small>PNG / JPG / WebP · 清晰的横向谱行，简谱优先</small></span><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp"></label>
+        <div id="photoTools" hidden>
+          <div class="inline options">
+            <select id="ocrMode" aria-label="图片识别方式"><option value="auto">自动识别</option><option value="number">只读简谱</option><option value="staff">单声部高音谱表</option></select>
+            <button id="rotate" title="顺时针转 90 度"><i data-icon="rotate"></i>旋转</button><button id="uncrop">完整图片</button>
+            <button id="rescan" class="primary">重新识别</button>
+          </div>
+          <div class="photo"><canvas id="photo"></canvas></div>
+          <p class="hint">拖框后点重新识别。绿色框表示读到的音符，橙色请重点核对。纯五线谱可先在下方选调号再重新识别。</p>
+        </div>
+      </div>
+      <div id="audioTab" hidden>
+        <label class="drop"><i data-icon="wave"></i><span><b id="audioLabel">选择或拖入一段音频</b><small>MP3 / WAV / 浏览器支持的音频 · 最大 100 MB</small></span><input id="audioFile" type="file" accept="audio/*"></label>
+        <div id="audioTools" hidden>
+          <audio id="original" controls preload="metadata"></audio>
+          <canvas id="waveform" height="62" width="1200"></canvas>
+          <div class="form-row audio-settings">
+            <label>开始（秒）<input id="from" type="number" min="0" value="0" step=".1"></label>
+            <label>结束（秒）<input id="to" type="number" min=".1" value="30" step=".1"></label>
+            <label>主旋律<select id="engine"><option value="mix">带伴奏</option><option value="high">高声部</option><option value="low">低声部</option><option value="solo">独奏 / 哼唱</option></select></label>
+            <label>节奏精度<select id="grid"><option value="4">十六分音符</option><option value="2">八分音符</option><option value="3">三连音</option><option value="8">三十二分音符</option></select></label>
+          </div>
+          <div class="inline options"><button id="slice">试听选段</button><button id="fullAudio">选整首</button>
+          <label class="check"><input type="checkbox" id="estimate" checked>估算速度</label>
+          <button class="primary" id="analyzeAudio">开始识别</button></div>
+          <progress id="audioProgress" value="0" max="1" hidden></progress>
+          <p class="hint">伴奏可能混入主旋律。建议先选 15 到 30 秒。识别完成后，可改速度和节奏精度再点「重排节奏」。</p>
+        </div>
+      </div>
+      <div id="fileTab" hidden>
+        <label class="drop"><i data-icon="file"></i><span><b>选择或拖入乐谱文件</b><small>MusicXML / MXL / MIDI / ABC / 简谱 TXT</small></span><input type="file" id="file" accept=".musicxml,.xml,.mxl,.mid,.midi,.abc,.txt"></label>
+      </div>
+      <div id="textTab" hidden>
+        <p>可以直接输入 <code>1 2 3 4 | 5 6 7 1'</code>，也可以使用下方的快捷键盘。</p>
+      </div>
+    </div>
+    <label id="chooseTrack" hidden>选择旋律音轨或版本<select id="track"></select></label>
+    <div class="message" id="importStatus" role="status" hidden></div>
+    <div class="form-row metadata">
+      <label>曲名<input type="text" id="name" placeholder="我的练习曲" maxlength="80"></label>
+      <label>作者 / 来源<input type="text" id="author" placeholder="可选" maxlength="80"></label>
+      <label>1 =<select id="key"></select></label>
+      <label>1 的八度<select id="octave"><option value="-1">低 · 3</option><option value="0">中 · 4</option><option value="1">高 · 5</option><option value="2">高 · 6</option></select></label>
+      <label>拍号<select id="meter"></select></label><label>BPM<input id="speed" type="number" min="30" max="240" step="1" value="90"></label>
+    </div>
+    <div class="between"><b>简谱校对</b><div class="inline compact"><button class="link" id="remap" hidden>重排节奏</button><button class="link" id="undoText">撤销</button><button class="link" id="audition"><i data-icon="play"></i>试听</button></div></div>
+    <textarea id="src" maxlength="120000" rows="4" spellcheck="false" placeholder="识别结果会出现在这里。用空格分开每个音，竖线分小节。" aria-label="简谱文本"></textarea>
+    <div id="keypad" class="inline"></div>
+    <details class="syntax"><summary>简谱写法与识别范围</summary>
+      <p>1 到 7 依次表示 do 到 si。<code>0</code> 休止，<code>-</code> 延长一拍，<code>|</code> 分小节。<code>1'</code> 高八度，<code>6,</code> 低八度，<code>#4</code> 升 4，<code>b7</code> 降 7。<code>3/</code> 半拍，<code>3//</code> 四分之一拍，<code>3.</code> 附点，<code>3:2</code> 两拍，<code>3:2/3</code> 三连音，<code>1~ 1</code> 延音连线。每拍指四分音符。</p>
+      <p>只有简谱时，八度无法唯一确定。1 = C 且八度为 4 时，1 是第 1 孔吹，八度为 5 时是第 4 孔吹。图像识别适合印刷单旋律，纯五线谱的临时升降、休止、连音和反复需要重点核对。音频按主旋律估算，不保留歌词与和弦。</p>
+    </details>
+    <div class="hint" id="reviewInfo"></div><div id="draftScore"></div>
+  </div>
+  <div class="dialog-foot"><span class="warn" id="err" role="alert"></span><button id="fitDraft">适配音域</button><button id="copySong" hidden>另存副本</button><button class="primary" id="save">保存并练习</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请在浏览器启用 JavaScript 以读取乐谱。</noscript>
+<script src="core.js"></script>
+<script src="library.js"></script>
+<script src="assets/abcjs.min.js"></script>
+<script src="formats.js"></script>
+<script src="art.js"></script>
+<script src="vision.js"></script>
+<script src="audio.js"></script>
+<script src="score.js"></script>
+<script src="playback.js"></script>
+<script src="app.js"></script>
+<script>Wind.ready=true</script>
+</body>
+</html>

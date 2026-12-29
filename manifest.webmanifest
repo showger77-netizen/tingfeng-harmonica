@@ -1,0 +1,16 @@
+{
+  "name": "听风 · 口琴练习室",
+  "short_name": "听风口琴",
+  "lang": "zh-CN",
+  "description": "C 调 12 孔半音阶口琴三行对照、跟练与转谱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f1",
+  "theme_color": "#143e38",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/mark.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

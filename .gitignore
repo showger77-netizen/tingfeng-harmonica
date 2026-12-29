@@ -1,0 +1,22 @@
+# Local builds, virtual environments and unfinished exports
+/tmp/
+/output/
+/.venv/
+__pycache__/
+*.pyc
+*.html.part
+*.log
+
+# Generated downloads, source archives, dependency trees and historical snapshots
+/tests/results/*
+!/tests/results/world-list.json
+!/tests/results/q_*.json
+!/tests/results/bb2009_5.mid
+!/tests/results/*-baseline.json
+/tests/results/*.zip
+/tests/results/*.dat
+/tests/results/*.gz
+/tests/results/before-*
+/tests/results/wave-*
+/tests/results/package-trial.html
+/tests/results/*-before*
