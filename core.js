@@ -156,13 +156,14 @@
     const {byPitch}=holes(highD);
     let best=0,cost=Infinity;
     const tones=notes.filter(n=>n.m!==null);
+    const attacks=Math.max(1,tones.filter(n=>!n.hold).length);
     for(let s=-48; s<=48; s++) {
       if(octaveOnly && s%12) continue;
-      let v=Math.abs(s)*(easy?.008:.1) + (s%12===0?0:easy?0:1.3);
+      let v=easy?Math.abs(s)*.001:Math.abs(s)*.1+(s%12===0?0:1.3);
       for(const n of tones) {
         const m=n.m+s, f=byPitch[m]?.[0];
-        if(!f) v+=1000+Math.max(60-m,m-(highD?98:97),0);
-        else if(easy) v+=(+f.p + Math.max(0,f.h-8)*.07)/tones.length;
+        if(!f) v+=(easy?100000:1000)+Math.max(60-m,m-(highD?98:97),0);
+        else if(easy) v+=(!n.hold&&f.p?100:0)+Math.max(0,f.h-8)*.05/attacks;
       }
       if(v<cost) {best=s;cost=v;}
     }

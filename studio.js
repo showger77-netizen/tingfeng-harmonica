@@ -1189,7 +1189,8 @@
     const ids=new Set(picks.map(r=>r.mid));
     const result={featured:[...picks],cn:[],screen:[],folk:[],west:[],classic:[]};
     for(const r of rows){
-      const {screen,folk,classic,cn,west}=W.finder.plazaTags(r);
+      const {screen,folk,classic,harmonica,cn,west}=W.finder.plazaTags(r);
+      r.harmonica=harmonica;
       if(!ids.has(r.mid))result.featured.push(r);
       if(screen)result.screen.push(r);
       if(folk)result.folk.push(r);
@@ -1197,7 +1198,7 @@
       if(cn&&(r.mid||!local.has(r.key)))result.cn.push(r);
       if(west)result.west.push(r);
     }
-    result.classic.sort((a,b)=>a.version-b.version||Number(b.title.includes('口琴'))-Number(a.title.includes('口琴'))||b.signed-a.signed||b.heat-a.heat||Number(b.kind==='midi')-Number(a.kind==='midi')||b.notes-a.notes);
+    result.classic.sort((a,b)=>Number(b.harmonica)-Number(a.harmonica)||a.version-b.version||b.signed-a.signed||b.heat-a.heat||Number(b.kind==='midi')-Number(a.kind==='midi')||b.notes-a.notes);
     return result;
   }
   // Search locally while typing. Contact the named service only after a deliberate action.

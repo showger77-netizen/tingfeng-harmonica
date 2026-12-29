@@ -129,9 +129,10 @@
       const correction=correctedCredit.get(key+'|'+d.artist);
       const singer=credit(correction||d.artist);
       const pair=key+'|'+singer.by;
-      // Prefer a usable complete reading over a short, clean chorus.
+      // Prefer a usable complete reading over a short, clean chorus, and prefer offline-cached editions.
       const usable=d.grade<=1&&d.notes>=70&&d.notes<=750;
-      const quality=(usable?80:0)+(d.notes>=150?40:d.notes>=80?16:0)-d.grade*16+Math.min(d.notes,500)*.06+(title===d.title?4:0);
+      const cached=W.drafts.hasOffline(d.filename);
+      const quality=(usable?1200:0)+(cached?400:0)+(d.notes>=150?40:d.notes>=80?16:0)-d.grade*16+Math.min(d.notes,500)*.06+(title===d.title?4:0);
       if(!drafts.has(pair)||quality>drafts.get(pair).quality)drafts.set(pair,{d,key,singer,quality,title,correction});
     }
     // Signed manuscripts have first refusal. An unsigned score never borrows
@@ -150,8 +151,9 @@
       if(ref&&ref.kind!=='info')continue;
       const artist=correction||d.artist||ref?.artist||'';
       const c=credit(artist);
+      const specTag=harmonicaSpec.test(title)?('口琴专项'+(/口琴[一二三四五六七八九十\d]+级/.test(title)?'口琴考级':'')):'';
       variants.set(c.by,{...ref,key,kind:'draft',draft:d,title,artist,by:c.by,terms:c.terms,
-        inferred:!!artist&&!d.artist,correction,quality,tag:artist?'':norm(d.tag),latin:correction?pinyin(key):d.latin});
+        inferred:!!artist&&!d.artist,correction,quality,tag:(artist?'':norm(d.tag))+specTag,latin:correction?pinyin(key):d.latin});
     }
     for(const [key,map] of songs){
       for(const item of map.values()){
@@ -292,11 +294,13 @@
   const screen=/千与千寻|天空之城|幽灵公主|魔女宅急便|起风了|小幸运|那些年|大鱼|你的名字|犬夜叉|钢之炼金|名侦探|哆啦|海绵宝宝|圣斗士|美少女战士|樱桃小丸子|光之美少女|机动战士|宝可梦|高达|葫芦娃|黑猫警长|蓝精灵|聪明的一休|熊出没|喜羊羊|白蛇|冰雪奇缘|菊次郎|哈尔的移动城堡|穿越时空|神话情话|难念的经|一生所爱|倩女幽魂|东邪西毒|射雕|神雕|笑傲江湖|天龙八部|还珠格格|甄嬛|琅琊榜|三国演义|滚滚长江东逝水|历史的天空|好汉歌|水浒|红梅赞|绒花|花儿为什么这样红|我的祖国|映山红|弹起我心爱的土琵琶|西游|牧羊曲|少林寺|渴望|篱笆墙|泰坦尼克|影视|电影|电视|动画|动漫|游戏|吉卜力|久石[让譲]|宫崎骏|龙猫|风之甬道|故乡的原风景|风居住的街道|数码|灌篮|火影|海贼|柯南|\bEVA\b|初音|YOASOBI|Aimer|米津玄[师師]|主题曲|片头曲|片尾曲|插曲|红高粱|铁血丹心|上海滩|沧海一声笑|追光者|如愿|体面|梅花三弄|新白娘子传奇|千年等一回|仙剑|西游记|女儿情|敢问路在何方|红楼梦|枉凝眉|雪落下的声音|隐形的翅膀|月光爱人|My Heart Will Go On|Let It Go|See You Again|Spider-Man|Soundtrack|A Whole New World|Shallow|Skyfall|Moon River|Do Re Mi|Eye of the Tiger|I Will Always Love You|Stayin.? Alive|Unchained Melody|Take My Breath Away|Footloose|Ghostbusters|The Power of Love|Flashdance/i;
   const nostalgia=/校园|民谣|粤曲|广东歌|叶倩文|林子祥|陈奕迅|王菲|张学友|刘德华|林忆莲|张雨生|叶丽仪|孟庭苇|费玉清|姜育恒|姜育恆|黄品源|许茹芸|邰正宵|张明敏|费翔|李谷一|蒋大为|刘欢|毛阿敏|韩宝仪|张清芳|高胜美|卓依婷|周传雄|许美静|齐豫|陈淑桦|苏芮|小虎队|潘美辰|林志炫|邓紫棋.*粤|红日|一生何求|真的爱你|漫步人生路|偏偏喜欢你|万水千山总是情|风继续吹|夕阳之歌|一生不变|似是故人来|讲不出再见|遥远的她|铁血丹心|上海滩|月半小夜曲|沧海一声笑|怀旧|粤语|Beyond|黄家驹|罗大佑|李宗盛|邓丽君|周华健|伍佰|蔡琴|王杰|陈慧娴|齐秦|赵雷|宋冬野|老狼|朴树|许巍|郑智化|潘安邦|童安格|谭咏麟|张国荣|梅艳芳|李克勤|陈百强|许冠杰|凤飞飞|刘文正|外婆的澎湖湾|同桌的你|光阴的故事|橄榄树|千千阙歌|海阔天空|光辉岁月|漠河舞厅/i;
   const classical=/古典|民歌|奏鸣曲|交响曲|变奏曲|前奏曲|练习曲|小步舞曲|波尔卡|华尔兹|随想曲|交响诗|钢琴曲|小提琴|口琴曲|萨克斯|二胡|葫芦丝|古筝|扬琴|琵琶曲|笛子|笛曲|唢呐|古琴|民族器乐|巴赫|舒伯特|施特劳斯|柴可夫斯基|舒曼|李斯特|海顿|德彪西|维瓦尔第|帕赫贝尔|勃拉姆斯|门德尔松|天鹅湖|致爱丽丝|土耳其进行曲|欢乐颂|绿袖子|友谊地久天长|斯卡布罗集市|红河谷|故乡的亲人|我的太阳|桑塔露琪亚|美丽的梭罗河|山楂树|红莓花儿开|三套车|伏尔加|田野静悄悄|康定|凤阳花鼓|绣荷包|走西口|紫竹调|十送红军|绣红旗|小白菜|兰花花|浏阳河|沂蒙山|山丹丹|茉莉花|掀起你的盖头来|嘎达梅林|草原上升起不落的太阳|达坂城|采茶|牧歌|花鼓调|采花调|小调|信天游|黄河船夫|山歌|平湖秋月|旱天雷|雨打芭蕉|汉宫秋月|十面埋伏|阳春白雪|梅花三弄|良宵|空山鸟语|平沙落雁|寒鸦戏水|彝族舞曲|姑苏行|扬鞭催马|牧民新歌|春到湘江|丰收锣鼓|花好月圆|民乐|民间乐曲|卡农|Canon in D|梁祝|茉莉花|喀秋莎|莫斯科|彩云追月|步步高|赛马|渔舟唱晚|金蛇狂舞|喜洋洋|百鸟朝凤|蓝色多瑙河|(?<!月半)小夜曲|进行曲|圆舞曲|协奏曲|贝多芬|肖邦|莫扎特|二泉映月|瑶族舞曲|春江花月夜|高山流水|康定情歌|小河淌水|在那遥远的地方|半个月亮爬上来|送别|雪绒花|南泥湾|草原之夜|敖包相会|美丽的草原我的家/i;
+  const harmonicaSpec=/^口琴(?:[一二三四五六七八九十\d]+级|[-—：:]|摇篮曲)|口琴曲/;
   // Use identical metadata filters when selecting the offline pack and browsing it.
   function plazaTags({title,artist,mid,draft}){
     const text=simplify([title,artist,draft?.tag].filter(Boolean).join(' ')).replaceAll('_',' ');
-    const classic=classical.test(text);
-    return {screen:screen.test(text),folk:nostalgia.test(text),classic,
+    const harmonica=harmonicaSpec.test(title);
+    const classic=classical.test(text)||harmonica;
+    return {screen:screen.test(text),folk:nostalgia.test(text),classic,harmonica,
       cn:mid?.startsWith('pop-')||!!draft&&/[一-鿿]/.test(text)&&!/[ぁ-ヿ가-힣]/.test(text)&&!classic,
       west:/^(bb|lm)-/.test(mid)||!!draft&&/[a-z]/i.test(title)&&!/[一-鿿ぁ-ヿ]/.test(text)};
   }
